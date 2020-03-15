@@ -150,6 +150,7 @@ $ qemu-system-x86_64 -m 1024 -kernel ./bzImage -initrd ./rootfs -append "rdinit=
 ```
 
 ## 制作根文件系统
+重新ssh进入Ubuntu虚拟机
 
 #### 安装 busybox
 ```
@@ -157,6 +158,7 @@ $ mkdir busybox
 $ cd busybox
 $ wget https://busybox.net/downloads/busybox-1.30.1.tar.bz2
 $ tar xvf busybox-1.30.1.tar.bz2
+$ cd busybox-1.30.1
 $ make menuconfig
 ```
 配置编译选项时注意勾选静态编译，如下：
