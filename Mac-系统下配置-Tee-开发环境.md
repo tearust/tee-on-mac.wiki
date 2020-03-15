@@ -55,7 +55,7 @@ $ qemu-system-x86_64 -m 4096 --enable-kvm -accel hvf ubuntu.img -vga virtio -sho
 
 ```
 $ sudo apt update
-$ sudo apt install openssh
+$ sudo apt install openssh-server
 ```
 
 在 host 上面 ssh 到虚拟机：
@@ -68,7 +68,7 @@ $ ssh user@localhost -p 2222
 登录到 ubuntu
 ```
 $ sudo apt update
-$ sudo apt install build-essential libncurses5-dev flex bison
+$ sudo apt install build-essential libncurses5-dev flex bison libssl-dev
 ```
 
 #### 下载内核
