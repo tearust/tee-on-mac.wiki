@@ -140,7 +140,7 @@ $ echo hello | cpio -o --format=newc > rootfs
 这时`~/kernel`里面有有 `bzImage`、`rootfs` 文件。
 
 #### 使用 Qemu 启动内核
-这一步在 Mac 系数上。首先拷贝编译好的内核与rootfs。
+这一步在 Mac 系统上。首先拷贝编译好的内核与rootfs。
 ```
 $ mkdir kernel
 $ cd kernel
