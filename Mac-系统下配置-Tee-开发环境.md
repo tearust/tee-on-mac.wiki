@@ -175,6 +175,7 @@ $ make install
 #### 制作根文件系统
 ```
 $ cp -rf busybox-1.30.1/_install rootfs
+$ cd rootfs
 $ mkdir proc sys dev etc etc/init.d
 $ echo "#!/bin/sh" > etc/init.d/rcS
 $ echo "mount -t proc none /proc" >> etc/init.d/rcS
