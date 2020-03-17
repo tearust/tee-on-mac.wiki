@@ -210,7 +210,8 @@ $ make install
 ```
 $ cp -rf busybox-1.30.1/_install rootfs
 $ cd rootfs
-$ mkdir proc sys dev etc etc/init.d
+$ mkdir proc sys dev etc etc/init.d usr/share usr/share/udhcpc
+$ cp ../busybox-1.30.1/examples/udhcp/simple.script usr/share/udhcpc/default.script
 $ vi etc/init.d/rcS
 ```
 输入以下内容：
