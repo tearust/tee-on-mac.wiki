@@ -82,7 +82,34 @@ $ tar xvf linux-4.19.109.tar.xz
 #### 编译
 ```
 $ cd linux-4.19.109
-$ make menuconfig ##这里我使用默认配置了
+```
+配置编译选项
+```
+$ make menuconfig 
+```
+开启 DHCP 功能，如下：
+```
+-- Networking support       
+     Networking options  --->
+        [*]   IP: kernel level autoconfiguration 
+         [*]     IP: DHCP support 
+         [*]     IP: BOOTP support 
+         [*]     IP: RARP support
+```
+选择 e1000 网卡驱动，这个没有在 menuconfig 中找到，可以手动来配置一下：
+```
+$ vi .config
+```
+将下面选项改成`y`
+```
+CONFIG_E100=y
+CONFIG_E1000=y
+CONFIG_E1000E=y
+CONFIG_E1000E_HWTS=y
+```
+
+开始编译
+```
 $ make -j8
 ```
 拷贝编译好的内核到 `~/kernel` 目录
@@ -161,11 +188,18 @@ $ tar xvf busybox-1.30.1.tar.bz2
 $ cd busybox-1.30.1
 $ make menuconfig
 ```
-配置编译选项时注意勾选静态编译，如下：
+注意配置静态编译，如下：
 ```
 Settings  --->  
      [*] Build static binary (no shared libs)
 ```
+配置 DHCP 工具，如下：
+```
+Networking Utilities  --->
+    [*] udhcpd (21 kb)
+    [*] udhcpc (24 kb)
+```
+
 编译，安装：
 ```
 $ make -j8
@@ -177,10 +211,22 @@ $ make install
 $ cp -rf busybox-1.30.1/_install rootfs
 $ cd rootfs
 $ mkdir proc sys dev etc etc/init.d
-$ echo "#!/bin/sh" > etc/init.d/rcS
-$ echo "mount -t proc none /proc" >> etc/init.d/rcS
-$ echo "mount -t sysfs none /sys" >> etc/init.d/rcS
-$ echo "/sbin/mdev -s" >> etc/init.d/rcS
+$ vi etc/init.d/rcS
+```
+输入以下内容：
+```
+#!/bin/sh
+
+mount -t proc none /proc
+mount -t sysfs none /sys
+/sbin/mdev -s
+
+ifconfig eth0 up
+udhcpc
+```
+修改权限
+
+```
 $ chmod +x etc/init.d/rcS
 ```
 拷贝 hello 到 rootfs
@@ -191,6 +237,7 @@ $ cp ../../kernel/hello .
 ```
 $ find . | cpio -o --format=newc > ../rootfs.img
 ```
+
 #### 启动kernel与文件系统
 
 先拷贝制作好的 rootfs.img 到 mac 系统
@@ -201,7 +248,26 @@ $ scp -P2222 user@localhost:~/busybox/rootfs.img .
 ```
 $ qemu-system-x86_64 -m 1024 -kernel ./bzImage -initrd ./rootfs.img -append "root=/dev/ram rdinit=sbin/init"
 ```
+busybox 内运行 hello 
+```
+# ./hello
+```
 
+#### 开启 http 服务
+启动，映射 host 8080 到 qemu 80，如下：
+```
+$ qemu-system-x86_64 -m 1024 -kernel ./bzImage -initrd ./rootfs.img -append "root=/dev/ram rdinit=sbin/init console=ttyS0" -nographic -net user,hostfwd=tcp::8080-:80 -net nic
+```
+开启 httpd 服务，busybox 自带 httpd：
+```
+# httpd
+# echo "Hello Kernel!" >> index.html
+```
+host 访问 http 服务：
+```
+$ curl localhost:8080
+Hello Kernel!
+```
 
 ## 参考
 mac上使用 qemu 安装ubuntu：https://graspingtech.com/ubuntu-desktop-18.04-virtual-machine-macos-qemu/
