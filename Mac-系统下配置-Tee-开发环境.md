@@ -152,7 +152,7 @@ $ ldd ./target/debug/hello
 $ sudo apt install musl-tools
 $ rustup target add x86_64-unknown-linux-musl
 $ rustup target add x86_64-unknown-linux-musl --toolchain=nightly
-$ cargo build --release --target=x86_64-unknown-linux-musl
+$ cargo +nightly build --release --target=x86_64-unknown-linux-musl
 $ ldd ./target/x86_64-unknown-linux-musl/release/hello
 	not a dynamic executable
 ```
