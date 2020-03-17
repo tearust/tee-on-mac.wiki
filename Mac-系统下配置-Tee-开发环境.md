@@ -222,6 +222,7 @@ mount -t proc none /proc
 mount -t sysfs none /sys
 /sbin/mdev -s
 
+ifconfig lo 127.0.0.1
 ifconfig eth0 up
 udhcpc
 ```
