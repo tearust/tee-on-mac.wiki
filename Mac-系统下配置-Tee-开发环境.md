@@ -258,7 +258,7 @@ busybox 内运行 hello
 #### 开启 http 服务
 启动，映射 host 8080 到 qemu 80，如下：
 ```
-$ qemu-system-x86_64 -m 1024 -kernel ./bzImage -initrd ./rootfs.img -append "root=/dev/ram rdinit=sbin/init" -net user,hostfwd=tcp::8080:80 -net nic
+$ qemu-system-x86_64 -m 1024 -kernel ./bzImage -initrd ./rootfs.img -append "root=/dev/ram rdinit=sbin/init" -net user,hostfwd=tcp::8080-:80 -net nic
 ```
 开启 httpd 服务，busybox 自带 httpd：
 ```
