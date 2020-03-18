@@ -39,7 +39,7 @@ https://graspingtech.com/ubuntu-desktop-18.04-virtual-machine-macos-qemu/
 
 安装完成后，关闭系统，去掉 ISO 文件挂载再次启动：
 ```
-$ qemu-system-x86_64 -m 4096 --enable-kvm -accel hvf ubuntu.img -vga virtio -show-cursor -net user,hostfwd=tcp::2222-:22 -net nic -smp 4,sockets=1,cores=2
+$ qemu-system-x86_64 -m 4096 --enable-kvm -accel hvf ubuntu.img -vga virtio -show-cursor -net user,hostfwd=tcp::2222-:22 -net nic -smp 8,sockets=1,cores=4
 ```
 
 参数说明：
