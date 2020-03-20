@@ -25,3 +25,23 @@ The credit changes when
 When we update firmware or system wasm file. We will post the hash of those binary in the blockchain so that verifier can compare against this value to determine a remote node is trusted or not.
 
 # Smart contracts
+## New HSM ask for joining
+## Remote Attestation result
+When the verifier completed the remote attestation task, it will sign the result call this function.
+Inside this function:
+- Check verifier's signature
+- Verify the verifier's VRF proof
+- get all verifier's results and calculate the weighted final result. (or BFT if necessary)
+- issue credit to testee node.
+- deduct the cost of RA
+- issue credit and gas bonus or penalty
+- submit new states
+
+## Inflation normalization adjustment
+This function will be called after a few blocks if the total credit exceed 110% of "the cap".
+
+## Execution bonus
+
+## RA bonus
+
+## 
