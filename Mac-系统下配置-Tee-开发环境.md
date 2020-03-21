@@ -245,6 +245,8 @@ $ find . | cpio -o --format=newc > ../rootfs.img
 先拷贝制作好的 rootfs.img 到 mac 系统
 ```
 $ scp -P2222 -o Compression=no user@localhost:~/busybox/rootfs.img .
+or
+rsync -avzhe "ssh -p 2222" --progress  user@localhost:~/busybox/rootfs.img .
 ```
 启动
 ```
