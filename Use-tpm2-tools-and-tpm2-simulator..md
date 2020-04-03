@@ -1,5 +1,4 @@
 ## TMP2.0
-----
 
 ### Install
 ```
@@ -19,7 +18,6 @@ Platform server listening on port 2322
 ```
 
 ## tpm2-tools
-----
 
 Under ubuntu
 ```
