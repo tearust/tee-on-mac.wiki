@@ -10,7 +10,7 @@ cd src
 make
 ```
 
-### Strar
+### Start
 ```
 ./tpm_server &
 TPM command server listening on port 2321
