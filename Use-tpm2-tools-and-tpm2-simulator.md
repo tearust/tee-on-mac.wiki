@@ -83,6 +83,7 @@ sudo make install
 
 ### Hello world
 ```
+sudo root
 tpm2-abrmd --allow-root --tcti=mssim
 
 # new terminal
