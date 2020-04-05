@@ -21,6 +21,7 @@ in https://google.github.io/tpm-js/#pg_keys
 
 2. We manually reset owner's seed for each test machine. 
  No need to write code to automatically reseed owner hierarchy. In real product , we will handle the logic of reselling machines to new owners. Code example:https://google.github.io/tpm-js/#pg_certificates
+The owner process is here https://google.github.io/tpm-js/#pg_ownership
 
 
 3. We do not handle manufacturer reset and Endosement key. We can hard coded into each test machine's TPM simulator config file
