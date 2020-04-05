@@ -20,8 +20,12 @@ Everytime our system restart (the virtual machine), we will get new null hierarc
 in https://google.github.io/tpm-js/#pg_keys
 
 2. We manually reset owner's seed for each test machine. 
- No need to write code to automatically reseed owner hierarchy. In real product , we will handle the logic of reselling machines to new owners.
+ No need to write code to automatically reseed owner hierarchy. In real product , we will handle the logic of reselling machines to new owners. Code example:https://google.github.io/tpm-js/#pg_certificates
+
 
 3. We do not handle manufacturer reset and Endosement key. We can hard coded into each test machine's TPM simulator config file
 Code is https://google.github.io/tpm-js/#pg_keys
+For creating certificate: Example code https://google.github.io/tpm-js/#pg_certificates
+The root cert will be saved by manufacturer and will NEVER exposed to the public.
+
 
