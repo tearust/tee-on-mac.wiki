@@ -62,6 +62,7 @@ cd tpm2-tss
 ./configure --enable-unit
 make check
 sudo make install
+sudo ldconfig
 
 # Install abrmd itself
 git clone https://github.com/tpm2-software/tpm2-abrmd.git
