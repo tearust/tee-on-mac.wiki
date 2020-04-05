@@ -13,4 +13,8 @@ TPM is used for the tasks that need TPM's internal non-disclosure keys.
 
 4. the user key hierarchy changes when resell to new user. The user can be an account in blockchain. one user can own multiple machines. Since user is anonymous, we cannot assume two users are not a same person. 
 
-5. 
+5. Read PCR using quotes. See https://google.github.io/tpm-js/#pg_pcrs
+
+6. Since we do not have a real hardware yet, I do not know how to do the measured boot. we can discuss this in our meeting
+
+7. We can skip authorization at this moment. We assume the system boot from trusted source by verifying PCR.
