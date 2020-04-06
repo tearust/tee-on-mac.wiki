@@ -7,3 +7,13 @@ tpm2_getcap properties-fixed
 
 ```
 
+### Random
+```
+tpm2_getrandom 32 --hex
+```
+
+### Keys
+```
+tpm2_createprimary -C e -g sha256
+```
+
